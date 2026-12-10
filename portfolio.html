@@ -1,140 +1,129 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="ZOCA creates visual stories for travel, hospitality and lifestyle brands." name="description"/><title>Portfolio | ZOCA</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="styles.css" rel="stylesheet"/>
-<style id="zoca-portfolio-square-fix">
-/* Force every portfolio overview thumbnail into an identical square frame. */
-main .portfolio-showcase .partner-gallery-row .partner-gallery-track {
-  display: flex !important;
-  align-items: flex-start !important;
-  gap: 14px !important;
+
+<style id="zoca-portfolio-layout-final">
+/* Portfolio overview: two project cards per row; square image + details. */
+main .portfolio-showcase .portfolio-panels {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  text-align: left !important;
 }
-main .portfolio-showcase .partner-gallery-row .partner-gallery-item {
-  flex: 0 0 calc((100% - 14px) / 2) !important;
-  width: calc((100% - 14px) / 2) !important;
+main .portfolio-showcase .portfolio-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 42px clamp(24px, 4vw, 56px) !important;
+  width: 100% !important;
+}
+main .portfolio-showcase .portfolio-listing {
+  display: grid !important;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: clamp(14px, 2.2vw, 28px) !important;
   min-width: 0 !important;
+  width: 100% !important;
+  padding: 0 0 28px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
 }
-main .portfolio-showcase .partner-gallery-row .partner-gallery-item .gallery-img {
+main .portfolio-showcase .portfolio-listing-image {
   display: block !important;
   position: relative !important;
   width: 100% !important;
-  height: auto !important;
   aspect-ratio: 1 / 1 !important;
-  margin: 0 !important;
+  min-width: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: #eee !important;
 }
-main .portfolio-showcase .partner-gallery-row .partner-gallery-item .gallery-img img {
+main .portfolio-showcase .portfolio-listing-image img {
+  display: block !important;
   position: absolute !important;
   inset: 0 !important;
-  display: block !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
-  aspect-ratio: auto !important;
   object-fit: cover !important;
   object-position: center !important;
-  margin: 0 !important;
+  border-radius: 0 !important;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1) !important;
 }
-@media (max-width: 600px) {
-  main .portfolio-showcase .partner-gallery-row .partner-gallery-track { gap: 9px !important; }
-  main .portfolio-showcase .partner-gallery-row .partner-gallery-item {
-    flex-basis: calc((100% - 9px) / 2) !important;
-    width: calc((100% - 9px) / 2) !important;
+main .portfolio-showcase .portfolio-listing-image:hover img {
+  transform: scale(1.025) !important;
+}
+main .portfolio-showcase .portfolio-listing-info {
+  min-width: 0 !important;
+  padding: 8px 0 !important;
+}
+main .portfolio-showcase .portfolio-listing-info h2 {
+  margin: 0 0 10px !important;
+  color: var(--ink) !important;
+  font: 400 clamp(1.35rem, 2.2vw, 2rem)/1.15 var(--display) !important;
+}
+main .portfolio-showcase .portfolio-listing-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  margin: 0 0 20px !important;
+  color: var(--muted) !important;
+  font-size: .78rem !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+main .portfolio-showcase .portfolio-more-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid var(--ink) !important;
+  color: var(--ink) !important;
+  font-size: .82rem !important;
+  text-decoration: none !important;
+}
+main .portfolio-showcase .portfolio-more-link:hover {
+  gap: 16px !important;
+  opacity: .65 !important;
+}
+main .portfolio-showcase .portfolio-empty {
+  padding: 30px 0 !important;
+  color: var(--muted) !important;
+}
+@media (max-width: 760px) {
+  main .portfolio-showcase .portfolio-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 24px !important;
+  }
+  main .portfolio-showcase .portfolio-listing {
+    grid-template-columns: minmax(120px, 38%) minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding-bottom: 20px !important;
+  }
+  main .portfolio-showcase .portfolio-listing-info h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 8px !important;
+  }
+  main .portfolio-showcase .portfolio-listing-meta {
+    font-size: .75rem !important;
+    margin-bottom: 14px !important;
+  }
+}
+@media (max-width: 390px) {
+  main .portfolio-showcase .portfolio-listing {
+    grid-template-columns: minmax(105px, 40%) minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+  main .portfolio-showcase .portfolio-listing-info h2 {
+    font-size: 1.3rem !important;
   }
 }
 </style>
 
-<style id="zoca-portfolio-list-layout">
-/* Simple editorial partner list: one square image and project details per row. */
-.portfolio-showcase .portfolio-panels{max-width:1080px;margin:0 auto;text-align:left}
-.portfolio-showcase .portfolio-list{display:flex;flex-direction:column;gap:0}
-.portfolio-showcase .portfolio-listing{
-  display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);
-  align-items:center;gap:clamp(24px,5vw,64px);
-  padding:28px 0;border-bottom:1px solid var(--line);
-}
-.portfolio-showcase .portfolio-listing:first-child{border-top:1px solid var(--line)}
-.portfolio-showcase .portfolio-listing-image{
-  display:block;position:relative;width:100%;aspect-ratio:1/1;
-  overflow:hidden;background:#eee;border-radius:0;
-}
-.portfolio-showcase .portfolio-listing-image img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
-  border-radius:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);
-}
-.portfolio-showcase .portfolio-listing-image:hover img{transform:scale(1.025)}
-.portfolio-showcase .portfolio-listing-info{padding:12px 0}
-.portfolio-showcase .portfolio-listing-info h2{
-  margin:0 0 12px;font:400 clamp(1.65rem,3vw,2.5rem) var(--display);color:var(--ink)
-}
-.portfolio-showcase .portfolio-listing-meta{
-  display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px;
-  color:var(--muted);font-size:.88rem;letter-spacing:.02em
-}
-.portfolio-showcase .portfolio-more-link{
-  display:inline-flex;align-items:center;gap:12px;padding:10px 0;
-  border-bottom:1px solid var(--ink);color:var(--ink);font-size:.88rem;
-  text-decoration:none;transition:gap .2s ease,opacity .2s ease
-}
-.portfolio-showcase .portfolio-more-link:hover{gap:18px;opacity:.65}
-.portfolio-showcase .portfolio-empty{padding:30px 0;color:var(--muted)}
-@media(max-width:650px){
- .portfolio-showcase .portfolio-listing{grid-template-columns:minmax(115px,42%) minmax(0,1fr);gap:16px;padding:18px 0}
- .portfolio-showcase .portfolio-listing-info h2{font-size:1.45rem;margin-bottom:8px}
- .portfolio-showcase .portfolio-listing-meta{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;font-size:.78rem}
- .portfolio-showcase .portfolio-more-link{font-size:.82rem}
-}
-</style>
 
-<style id="zoca-portfolio-two-column">
-.portfolio-showcase .portfolio-panels{max-width:1180px;margin:0 auto;text-align:left}
-.portfolio-showcase .portfolio-list{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:clamp(24px,4vw,56px);row-gap:42px;
-}
-.portfolio-showcase .portfolio-listing{
-  display:grid;grid-template-columns:minmax(120px,44%) minmax(0,1fr);
-  align-items:center;gap:clamp(14px,2.2vw,28px);
-  padding:0 0 28px;border-bottom:1px solid var(--line);
-}
-.portfolio-showcase .portfolio-listing:first-child{border-top:0}
-.portfolio-showcase .portfolio-listing-image{
-  display:block;position:relative;width:100%;aspect-ratio:1/1;
-  overflow:hidden;background:#eee;border-radius:0;
-}
-.portfolio-showcase .portfolio-listing-image img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
-  border-radius:0;transition:transform .55s cubic-bezier(.2,.7,.2,1);
-}
-.portfolio-showcase .portfolio-listing-image:hover img{transform:scale(1.025)}
-.portfolio-showcase .portfolio-listing-info{padding:8px 0;min-width:0}
-.portfolio-showcase .portfolio-listing-info h2{
-  margin:0 0 10px;font:400 clamp(1.35rem,2.2vw,2rem) var(--display);color:var(--ink)
-}
-.portfolio-showcase .portfolio-listing-meta{
-  display:flex;flex-direction:column;gap:5px;margin:0 0 20px;
-  color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase
-}
-.portfolio-showcase .portfolio-more-link{
-  display:inline-flex;align-items:center;gap:10px;padding:8px 0;
-  border-bottom:1px solid var(--ink);color:var(--ink);font-size:.82rem;
-  text-decoration:none;transition:gap .2s ease,opacity .2s ease
-}
-.portfolio-showcase .portfolio-more-link:hover{gap:16px;opacity:.65}
-.portfolio-showcase .portfolio-empty{padding:30px 0;color:var(--muted)}
-@media(max-width:760px){
- .portfolio-showcase .portfolio-list{grid-template-columns:1fr;row-gap:24px}
- .portfolio-showcase .portfolio-listing{grid-template-columns:minmax(120px,38%) minmax(0,1fr);gap:18px;padding-bottom:20px}
- .portfolio-showcase .portfolio-listing-info h2{font-size:1.5rem;margin-bottom:8px}
- .portfolio-showcase .portfolio-listing-meta{font-size:.75rem;margin-bottom:14px}
-}
-@media(max-width:390px){
- .portfolio-showcase .portfolio-listing{grid-template-columns:minmax(105px,40%) minmax(0,1fr);gap:13px}
- .portfolio-showcase .portfolio-listing-info h2{font-size:1.3rem}
-}
-</style>
+
 </head><body><header><div class="container nav" id="nav"><a class="logo" href="index.html">ZOCA</a><nav class="nav-links"><a href="about.html">About us</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a></nav><a class="btn nav-cta" href="get-a-quote.html">Get a quote ↗</a><button aria-label="Toggle menu" class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header><main><section class="portfolio-showcase container"><div class="eyebrow">Selected work</div><h1 class="display">Portfolio</h1><div aria-label="Portfolio categories" class="portfolio-tabs" role="tablist"><button aria-controls="portfolio-hospitality" aria-selected="true" class="portfolio-tab active" data-portfolio="hospitality" role="tab">Hospitality</button><button aria-controls="portfolio-destinations" aria-selected="false" class="portfolio-tab" data-portfolio="destinations" role="tab">Destinations</button><button aria-controls="portfolio-brands" aria-selected="false" class="portfolio-tab" data-portfolio="brands" role="tab">Brands</button><button aria-controls="portfolio-business" aria-selected="false" class="portfolio-tab" data-portfolio="business" role="tab">Business</button></div><div class="portfolio-panels"><div class="portfolio-panel active" id="portfolio-hospitality" role="tabpanel"><div class="portfolio-list"><article class="portfolio-listing">
       <a class="portfolio-listing-image" href="anna-villa.html" aria-label="More information about Anna Villa">
         <img src="assets/images/portfolio/hospitality/Anna Villa/DSC08766 2.webp" alt="Anna Villa project photograph" loading="lazy" decoding="async">
