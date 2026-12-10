@@ -26,106 +26,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-// Partner galleries: circular native scrolling. Rebase only after a gesture or
-// smooth arrow movement has fully ended. Rebasing during the scroll animation
-// was the source of the visible snap-back in the earlier implementation.
+// Lightweight partner galleries.
+// Keep one DOM copy of each photograph: duplicating every image many times
+// caused excessive downloads, memory pressure and visible image re-decoding.
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.partner-project').forEach(project => {
     const track = project.querySelector('.partner-gallery-track');
     if (!track) return;
-    const originals = [...track.querySelectorAll('.partner-gallery-item:not([data-gallery-clone])')];
-    if (originals.length < 2) return;
 
-    const makeCopy = () => {
-      const fragment = document.createDocumentFragment();
-      originals.forEach(item => {
-        const clone = item.cloneNode(true);
-        clone.dataset.galleryClone = 'true';
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
-        clone.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
-        fragment.appendChild(clone);
-      });
-      return fragment;
+    const getStep = () => {
+      const item = track.querySelector('.partner-gallery-item');
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
     };
-
-    // Long runway on both sides so a long drag never reaches a physical edge.
-    const copiesEachSide = 8;
-    const before = document.createDocumentFragment();
-    for (let i = 0; i < copiesEachSide; i++) before.appendChild(makeCopy());
-    track.insertBefore(before, originals[0]);
-    const after = document.createDocumentFragment();
-    for (let i = 0; i < copiesEachSide; i++) after.appendChild(makeCopy());
-    track.appendChild(after);
-
-    let cycleWidth = 0;
-    let originalStart = 0;
-    const measure = () => {
-      const first = originals[0];
-      const afterCopies = track.querySelectorAll('[data-gallery-clone="true"]');
-      const firstAfterOriginals = afterCopies[originals.length * copiesEachSide];
-      if (!first || !firstAfterOriginals) return false;
-      const trackLeft = track.getBoundingClientRect().left;
-      originalStart = first.getBoundingClientRect().left - trackLeft + track.scrollLeft;
-      const afterStart = firstAfterOriginals.getBoundingClientRect().left - trackLeft + track.scrollLeft;
-      cycleWidth = afterStart - originalStart;
-      return cycleWidth > 0;
-    };
-
-    const rebase = () => {
-      if (!cycleWidth) return;
-      const position = track.scrollLeft;
-      const delta = position - originalStart;
-      const cycles = Math.trunc(delta / cycleWidth);
-      if (cycles) {
-        // The content at this offset is pixel-identical one cycle away.
-        // Use an instant offset adjustment after scrolling has stopped.
-        track.scrollLeft = position - cycles * cycleWidth;
-      }
-    };
-
-    let fallbackTimer = 0;
-    track.addEventListener('scroll', () => {
-      // Chrome/modern browsers provide scrollend. This debounce is a fallback.
-      if (!('onscrollend' in track)) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = setTimeout(rebase, 260);
-      }
-    }, { passive: true });
-    track.addEventListener('scrollend', () => {
-      clearTimeout(fallbackTimer);
-      rebase();
-    }, { passive: true });
-
-    const initialise = () => {
-      if (!measure()) return;
-      track.scrollLeft = originalStart;
-    };
-    requestAnimationFrame(() => requestAnimationFrame(initialise));
-
-    let resizeFrame = 0;
-    window.addEventListener('resize', () => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => {
-        const oldStart = originalStart;
-        const oldWidth = cycleWidth;
-        const progress = oldWidth ? (track.scrollLeft - oldStart) / oldWidth : 0;
-        if (measure()) track.scrollLeft = originalStart + progress * cycleWidth;
-      });
-    }, { passive: true });
 
     project.querySelectorAll('.partner-gallery-arrow').forEach(button => {
       button.addEventListener('click', () => {
         const direction = Number(button.dataset.galleryDir || 1);
-        const firstVisible = track.querySelector('.partner-gallery-item');
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
-        const step = firstVisible ? firstVisible.getBoundingClientRect().width + gap : track.clientWidth * .8;
-        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const step = getStep();
+        const atEnd = direction > 0 && track.scrollLeft >= maxScroll - 4;
+        const atStart = direction < 0 && track.scrollLeft <= 4;
+
+        // Wrap with a single instant reposition; no cloned image elements.
+        if (atEnd) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else if (atStart) {
+          track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: direction * step, behavior: 'smooth' });
+        }
       });
     });
   });
-});
 
+  // Decode images asynchronously so image decoding does not block scrolling.
+  document.querySelectorAll('.portfolio-showcase img').forEach(img => {
+    img.decoding = 'async';
+    if (!img.hasAttribute('fetchpriority')) img.fetchPriority = 'low';
+  });
+});
 
 // Partner-page fullscreen gallery viewer.
 document.addEventListener('DOMContentLoaded', () => {
