@@ -696,3 +696,38 @@ body.lightbox-open{overflow:hidden}
  .zoca-lightbox-prev{left:0}.zoca-lightbox-next{right:0}
  .zoca-lightbox-stage img{max-width:100%;max-height:100%}
 }
+
+
+/* Portfolio overview: uniform square thumbnails (override legacy gallery rules). */
+.portfolio-showcase .partner-gallery-track{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:16px!important;
+}
+.portfolio-showcase .partner-gallery-item{
+  flex:0 0 calc((100% - 16px)/2)!important;
+  min-width:0!important;
+}
+.portfolio-showcase .partner-gallery-item .gallery-img,
+.portfolio-showcase .partner-gallery-item .gallery-img:nth-child(2n){
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#eee;
+}
+.portfolio-showcase .partner-gallery-item .gallery-img img,
+.portfolio-showcase .partner-gallery-item img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:600px){
+  .portfolio-showcase .partner-gallery-track{gap:9px!important}
+  .portfolio-showcase .partner-gallery-item{flex-basis:calc((100% - 9px)/2)!important}
+}
