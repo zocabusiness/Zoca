@@ -125,3 +125,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+
+// Partner-page fullscreen gallery viewer.
+document.addEventListener('DOMContentLoaded', () => {
+  const lightbox = document.getElementById('zocaLightbox');
+  if (!lightbox) return;
+  const items = [...document.querySelectorAll('.partner-mosaic-item')];
+  const stage = lightbox.querySelector('.zoca-lightbox-stage img');
+  const count = lightbox.querySelector('.zoca-lightbox-count');
+  const closeButton = lightbox.querySelector('.zoca-lightbox-close');
+  let activeIndex = 0;
+  let previousFocus = null;
+
+  const show = (index) => {
+    activeIndex = (index + items.length) % items.length;
+    const image = items[activeIndex].querySelector('img');
+    stage.src = image.currentSrc || image.src;
+    stage.alt = image.alt;
+    count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  };
+  const open = (index) => {
+    previousFocus = document.activeElement;
+    show(index);
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    closeButton.focus();
+  };
+  const close = () => {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    stage.removeAttribute('src');
+    if (previousFocus && previousFocus.focus) previousFocus.focus();
+  };
+  items.forEach((item, index) => item.addEventListener('click', () => open(index)));
+  lightbox.querySelector('.zoca-lightbox-prev').addEventListener('click', () => show(activeIndex - 1));
+  lightbox.querySelector('.zoca-lightbox-next').addEventListener('click', () => show(activeIndex + 1));
+  closeButton.addEventListener('click', close);
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+  document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(activeIndex - 1);
+    if (event.key === 'ArrowRight') show(activeIndex + 1);
+  });
+});

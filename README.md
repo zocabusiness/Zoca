@@ -24,3 +24,10 @@ Responsive multi-page static website built with plain HTML, CSS and JavaScript.
 - Add social links and any required legal/privacy pages.
 
 The palette uses warm cream, olive and clay tones. The layout is responsive. The AIDA section presents three stacked horizontal stages, and the services process includes a scroll-driven progress line on desktop.
+
+
+## Portfolio and partner-page layout update
+- Portfolio carousel thumbnails use square `object-fit: cover` image frames.
+- Partner detail pages share an editorial template: centered title and introduction, horizontal hero image, project-scope labels, sticky text beside three vertical images, and a five-image square mosaic.
+- Mosaic images open in a black fullscreen viewer with previous/next controls, Escape to close, and arrow-key navigation.
+- Replace the placeholder partner copy and project-scope labels individually as project information is finalized.
